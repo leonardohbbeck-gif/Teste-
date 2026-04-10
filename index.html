@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Método Triple 1 | Ensaio Fotográfico com IA Gratuita</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #fff;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Typography */
+        h1, h2, h3, .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+
+        h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 48px;
+            text-align: center;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #ff0040);
+            border-radius: 2px;
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35, #ff0040);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #ff6b35;
+            color: #ff6b35;
+        }
+
+        .btn-secondary:hover {
+            background: #ff6b35;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Seções */
+        section {
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 32px;
+            color: #ccc;
+        }
+
+        .badge {
+            background: rgba(255, 107, 53, 0.2);
+            border: 1px solid #ff6b35;
+            border-radius: 50px;
+            padding: 8px 20px;
+            display: inline-block;
+            margin-bottom: 24px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Cards de Benefícios */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #ff6b35;
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+
+        /* Lista de Aprendizado */
+        .learn-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .learn-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .learn-item:hover {
+            transform: translateX(8px);
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .learn-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b35, #ff0040);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Seção de Preço */
+        .price-section {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 0, 64, 0.1));
+            border-radius: 30px;
+            padding: 48px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .old-price {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            color: #999;
+            margin-bottom: 16px;
+        }
+
+        .current-price {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #ff6b35;
+            margin-bottom: 8px;
+        }
+
+        .installment {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 24px;
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            padding: 0 24px;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            color: #ccc;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 24px 20px 24px;
+        }
+
+        /* Contador Regressivo */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 32px 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 15px 25px;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ff6b35, #ff0040);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Botão Flutuante */
+        .floating-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff6b35, #ff0040);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(100px);
+        }
+
+        .floating-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #0a0a0a);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: modalSlide 0.4s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            background: #ff6b35;
+            border: none;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            .price-section {
+                padding: 32px 20px;
+            }
+            .current-price {
+                font-size: 2.5rem;
+            }
+            .countdown-item {
+                min-width: 70px;
+                padding: 10px 15px;
+            }
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Typing Effect Cursor */
+        .typed-cursor {
+            font-size: 3rem;
+            font-weight: 300;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #fff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botão Flutuante -->
+    <a href="#" class="floating-btn" id="floatingBtn">
+        <i class="fas fa-bolt"></i> COMPRAR AGORA
+    </a>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle" style="font-size: 4rem; color: #ff6b35; margin-bottom: 20px;"></i>
+            <h3>Oferta Encaminhada!</h3>
+            <p style="margin: 20px 0;">Você será redirecionado para a plataforma segura Kiwify para finalizar sua compra.</p>
+            <button class="modal-close" id="closeModal">Fechar</button>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="badge">
+                        <i class="fas fa-star"></i> LANÇAMENTO EXCLUSIVO
+                    </div>
+                    <h1 id="typedTitle"></h1>
+                    <p>Em menos de 30 minutos, sem contratar ninguém e usando apenas UMA ferramenta de Inteligência Artificial que é 100% gratuita.</p>
+                    <a href="#" class="btn btn-primary open-modal-btn" style="margin-right: 16px;">
+                        <i class="fas fa-play"></i> QUERO APRENDER AGORA
+                    </a>
+                    <a href="#benefits" class="btn btn-secondary">
+                        <i class="fas fa-chevron-down"></i> SABER MAIS
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transformação Section -->
+        <section id="transformation">
+            <div class="container">
+                <h2>Não é mágica, é o Método Triple 1</h2>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto; color: #ccc;">
+                    O Método Triple 1 usa o poder da IA para pegar a sua selfie e transformá-la em dezenas de cenários e estilos, 
+                    sem que você precise sequer mudar de roupa.
+                </p>
+            </div>
+        </section>
+
+        <!-- Benefícios -->
+        <section id="benefits">
+            <div class="container">
+                <h2>4 resultados que você alcançará em menos de 3 horas</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-camera"></i></div>
+                        <h3>Ensaio Fotográfico Profissional Ilimitado</h3>
+                        <p>Dezenas de imagens com alta qualidade, no estilo que quiser.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-clock"></i></div>
+                        <h3>Fim do Desperdício de Tempo e Dinheiro</h3>
+                        <p>Ferramenta 100% gratuita, sem gastar fortunas em sessões de foto.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Potencialize a Venda do Seu Serviço</h3>
+                        <p>Sua credibilidade aumenta drasticamente com fotos exclusivas.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <h3>Nova Fonte de Renda Extra</h3>
+                        <p>Habilidade de mercado super valorizada e com alta margem de lucro.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- O que você vai aprender -->
+        <section id="learn">
+            <div class="container">
+                <h2>O que você vai aprender</h2>
+                <div class="learn-list">
+                    <div class="learn-item"><div class="learn-icon"><i class="fas fa-cube"></i></div><div><strong>Estrutura Triple 1</strong><br>Fórmula de 1 foto, 1 referência e 1 IA</div></div>
+                    <div class="learn-item"><div class="learn-icon"><i class="fas fa-image"></i></div><div><strong>Seleção da Foto Base</strong><br>Otimização para garantir sua identidade</div></div>
+                    <div class="learn-item"><div class="learn-icon"><i class="fas fa-robot"></i></div><div><strong>Ferramenta Gratuita</strong><br>Onde encontrar e configurar a IA</div></div>
+                    <div class="learn-item"><div class="learn-icon"><i class="fas fa-keyboard"></i></div><div><strong>Geração de Prompts</strong><br>Vocabulário correto para conversar com a IA</div></div>
+                    <div class="learn-item"><div class="learn-icon"><i class="fas fa-palette"></i></div><div><strong>Estilos e Referências</strong><br>Criar estilos fotográficos únicos</div></div>
+                    <div class="learn-item"><div class="learn-icon"><i class="fas fa-rocket"></i></div><div><strong>Workflow Rápido</strong><br>Fluxo completo em poucos minutos</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preço -->
+        <section id="price">
+            <div class="container">
+                <div class="price-section">
+                    <h2 style="margin-bottom: 24px;">Oferta Exclusiva de Lançamento!</h2>
+                    
+                    <!-- Contador -->
+                    <div class="countdown" id="countdown">
+                        <div class="countdown-item"><div class="countdown-number" id="days">00</div><div class="countdown-label">Dias</div></div>
+                        <div class="countdown-item"><div class="countdown-number" id="hours">00</div><div class="countdown-label">Horas</div></div>
+                        <div class="countdown-item"><div class="countdown-number" id="minutes">00</div><div class="countdown-label">Minutos</div></div>
+                        <div class="countdown-item"><div class="countdown-number" id="seconds">00</div><div class="countdown-label">Segundos</div></div>
+                    </div>
+
+                    <div class="old-price">De R$ 197,00</div>
+                    <div class="current-price">12x R$ 14,00</div>
+                    <div class="installment">ou R$ 127,00 à vista</div>
+                    <a href="#" class="btn btn-primary open-modal-btn" style="padding: 18px 50px; font-size: 1.2rem;">
+                        <i class="fas fa-lock"></i> GARANTIR MEU ACESSO
+                    </a>
+                    <p style="margin-top: 24px; font-size: 0.8rem;">✓ Acesso imediato • 7 dias de garantia • Suporte por e-mail</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <div class="container">
+                <h2>FAQ - Perguntas Frequentes</h2>
+                <div class="faq-item"><div class="faq-question">Funciona para iniciantes? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Sim! O treinamento é prático e direto ao ponto, pensado para iniciantes.</div></div>
+                <div class="faq-item"><div class="faq-question">Preciso pagar alguma ferramenta de IA? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Não. A ferramenta que ensinamos é 100% gratuita.</div></div>
+                <div class="faq-item"><div class="faq-question">Posso usar as fotos comercialmente? <i class="fas fa-chevron-down"></i></div><div clas
